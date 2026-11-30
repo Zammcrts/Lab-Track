@@ -1,121 +1,54 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import './App.css'
+import { AuthProvider } from './AuthContext'
+import RutaProtegida from './components/RutaProtegida'
+import Login from './components/Login'
+import Registro from './components/Registro'
+import RecuperarContrasena from './components/RecuperarContrasena'
+import Inicio from './components/Inicio'
+import Buscar from './components/Buscar'
+import Bolsita from './components/Bolsita'
+import Prestamos from './components/Prestamos'
+import Historial from './components/Historial'
+import Perfil from './components/Perfil'
+import Solicitudes from './components/Solicitudes'
+import PrestamosActivos from './components/PrestamosActivos'
+import Inventario from './components/Inventario'
+import Devoluciones from './components/Devoluciones'
+import Reportes from './components/Reportes'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Registro />} />
+          <Route path="/recuperar" element={<RecuperarContrasena />} />
 
-      <div className="ticks"></div>
+          {/* Pantallas del estudiante */}
+          <Route element={<RutaProtegida rol="estudiante" />}>
+            <Route path="/inicio" element={<Inicio />} />
+            <Route path="/buscar" element={<Buscar />} />
+            <Route path="/bolsita" element={<Bolsita />} />
+            <Route path="/prestamos" element={<Prestamos />} />
+            <Route path="/historial" element={<Historial />} />
+            <Route path="/perfil" element={<Perfil />} />
+          </Route>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          {/* Pantallas del encargado */}
+          <Route element={<RutaProtegida rol="encargado" />}>
+            <Route path="/encargado/solicitudes" element={<Solicitudes />} />
+            <Route path="/encargado/prestamos" element={<PrestamosActivos />} />
+            <Route path="/encargado/inventario" element={<Inventario />} />
+            <Route path="/encargado/devoluciones" element={<Devoluciones />} />
+            <Route path="/encargado/reportes" element={<Reportes />} />
+          </Route>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   )
 }
 
